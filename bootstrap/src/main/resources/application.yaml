@@ -17,7 +17,7 @@ spring:
     type: com.zaxxer.hikari.HikariDataSource
     username: postgres
     password: postgres
-    url: jdbc:postgresql://127.0.0.1:5432/ragent?client_encoding=UTF8
+    url: jdbc:postgresql://192.168.200.130:5432/ragent?client_encoding=UTF8
     hikari:
       connection-timeout: 5000
       idle-timeout: 600000
@@ -30,13 +30,12 @@ spring:
     redis:
       host: 127.0.0.1
       port: 6379
-      password: 123456
 
 rocketmq:
   name-server: 127.0.0.1:9876
   producer:
     group: ragent-producer${unique-name:}_pg
-    send-message-timeout: 2000
+    send-message-timeout: 30000
 
 milvus:
   uri: http://localhost:19530
@@ -112,13 +111,13 @@ ai:
         embedding: /api/embed
     bailian:
       url: https://dashscope.aliyuncs.com
-      api-key: ${BAILIAN_API_KEY:}
+      api-key: sk-13e9b93d24ab4b7bafd22ae1ce83cf44
       endpoints:
         chat: /compatible-mode/v1/chat/completions
         rerank: /api/v1/services/rerank/text-rerank/text-rerank
     siliconflow:
       url: https://api.siliconflow.cn
-      api-key: ${SILICONFLOW_API_KEY:}
+      api-key: sk-qjktwxmcrnixyhwszlpkuobweiycshixkkwnhjwwjhjxtqqe
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
@@ -180,7 +179,7 @@ ai:
         priority: 100
 
 rustfs:
-  url: http://localhost:9000
+  url: http://192.168.200.130:9000
   access-key-id: rustfsadmin
   secret-access-key: rustfsadmin
 
